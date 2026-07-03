@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新泰同心圓 · 總管理員建檔</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--panel:#fff;--line:#dde6df;--ink:#22382f;--muted:#566b60;--dim:#8a9c91;--gold:#c8913a;--gold-deep:#a4711f;--jade:#2f9e86;--leaf:#4f8169;--fem:#cf7a86;--male:#5a82bf;--red:#cf7a6e;}
+*{box-sizing:border-box;}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:760px;margin:0 auto;min-height:100vh;}
+header{background:linear-gradient(135deg,#1f3a2e,#2f5a48);color:#eef3ee;padding:15px 18px;}
+.htitle{font-family:"Noto Serif TC",serif;font-size:18px;}.hsub{font-size:11.5px;color:#a8cabb;margin-top:4px;}
+.homebtn{flex:none;text-decoration:none;background:rgba(255,255,255,.16);color:#f3efe2;font-size:12.5px;padding:8px 12px;border-radius:20px;white-space:nowrap;border:1px solid rgba(255,255,255,.25);}
+main{padding:14px;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 4px 14px rgba(40,70,58,.05);}
+.card h3{margin:0 0 4px;font-family:"Noto Serif TC",serif;font-size:15px;}.card .csub{font-size:11.5px;color:var(--dim);margin-bottom:11px;line-height:1.6;}
+label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font-family:inherit;font-size:14px;background:#fbfdfb;color:var(--ink);}
+textarea{min-height:120px;resize:vertical;line-height:1.7;font-size:13px;white-space:pre;}
+.frow{margin-bottom:11px;}
+.frow>label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;}
+.idsbox{display:flex;flex-wrap:wrap;gap:8px;}
+.idck{display:inline-flex;align-items:center;gap:5px;font-size:13px;background:#fbfdfb;border:1px solid var(--line);border-radius:18px;padding:7px 12px;cursor:pointer;width:auto;}
+.idck input{width:auto;margin:0;}
+
+.btn{border:0;background:linear-gradient(180deg,#3aa57e,#2f9e86);color:#fff;font-family:"Noto Serif TC",serif;font-size:15px;border-radius:11px;padding:12px 18px;cursor:pointer;letter-spacing:.05em;}
+.btn.full{width:100%;}.btn.ghost{background:#eef4f0;color:var(--leaf);border:1px solid #cfe2d8;}.btn.danger{background:#f4e7e4;color:#b85c4e;border:1px solid #ecd3cc;}
+.gate{max-width:340px;margin:60px auto;text-align:center;}
+.gate .lock{font-size:38px;margin-bottom:10px;}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.tabs span{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:6px 10px;cursor:pointer;color:var(--muted);}
+.tabs span.on{background:#22382f;color:#fff;border-color:#22382f;}
+.tabs span.heqi.on{background:var(--gold-deep);border-color:var(--gold-deep);}.tabs span.fem.on{background:var(--fem);border-color:var(--fem);}.tabs span.male.on{background:var(--male);border-color:var(--male);}
+.hint{font-size:11.5px;color:var(--dim);line-height:1.7;background:#f6faf7;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin:8px 0;}
+.roster{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px;}
+.roster th{text-align:left;color:var(--dim);font-weight:500;font-size:11px;padding:6px;border-bottom:1px solid var(--line);}
+.roster td{padding:8px 6px;border-bottom:1px solid #eef3ef;vertical-align:top;}
+.gx{font-size:10px;border-radius:8px;padding:1px 6px;}.gx.f{background:#f7e9ec;color:#b9566a;}.gx.m{background:#e7eef7;color:#4a6fa5;}
+.tg{font-size:10.5px;background:#f3eee2;color:#9a7c45;border-radius:9px;padding:1px 7px;margin-right:3px;}
+.row2{display:flex;gap:8px;align-items:center;}.row2 .btn{padding:10px 14px;font-size:13px;}
+.delx{border:0;background:none;color:var(--red);cursor:pointer;font-size:15px;}
+.showph{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10px;padding:1px 6px;cursor:pointer;color:var(--muted);}
+.phone{font-size:12px;}
+.status{font-size:12px;padding:8px 11px;border-radius:9px;margin-top:8px;display:none;}
+.status.ok{display:block;background:#e7f3ec;color:#2e8b63;}.status.err{display:block;background:#f8ece9;color:#b85c4e;}
+.count{font-size:12px;color:var(--dim);}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(10px);background:#22382f;color:#f4efe2;font-size:13px;padding:11px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;z-index:60;text-align:center;max-width:88%;}.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
+.preview{margin-top:8px;border:1px dashed var(--line);border-radius:9px;padding:8px;font-size:12px;color:var(--muted);max-height:160px;overflow:auto;}
+.pvrow{padding:3px 0;border-bottom:1px solid #f0f4f0;}.pvrow:last-child{border:0;}.pvbad{color:var(--red);}
+</style></head><body>
+<!-- Firebase SDK (compat 版，單檔最簡單) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<div class="wrap">
+<header><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;"><div><div class="htitle">新泰同心圓 · 幹部建檔</div><div class="hsub">共善協作平台 · 多合心區 · 立 12 個頭　<span style="background:#a4711f;color:#fff;border-radius:8px;padding:1px 7px;font-size:10px;">表單版 v0627</span></div></div><a class="homebtn" href="./">🏠 回同心圓</a></div></header>
+<main>
+  <!-- 通行碼 -->
+  <div id="gate" class="gate">
+    <div class="lock">🔑</div>
+    <div class="card">
+      <h3>請輸入通行碼</h3><div class="csub">測試版 · 總管理員專用</div>
+      <input id="pass" type="text" placeholder="通行碼" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <div style="height:10px;"></div>
+      <button class="btn full" id="enterBtn">進入</button>
+      <div class="status" id="gateStatus"></div>
+    </div>
+  </div>
+
+  <!-- 主畫面 -->
+  <div id="appbox" style="display:none;">
+    <div class="card">
+      <h3>① 合心區 · 和氣</h3>
+      <div class="csub">平台可容納多個合心區（新泰、美國…），各區獨立、無時差。先選和氣，再選組隊。</div>
+      <div class="count" id="regionInfo" style="margin-bottom:8px;"></div>
+      <div class="tabs" id="heqiSel"></div>
+      <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:11px;">
+        <div class="csub" style="margin-bottom:7px;">舊資料搬移：把先前建在舊路徑的幹部，搬到新的平台結構（regions/XT/和氣三）。只需按一次。</div>
+        <button class="btn ghost" id="migrateBtn">一鍵搬移舊資料 → 新結構</button>
+        <div class="status" id="migrateStatus"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>② 選擇協力組隊</h3><div class="csub">女眾稱組、男眾稱隊。</div>
+      <div class="tabs" id="gsel"></div>
+      <div class="count" id="curInfo"></div>
+    </div>
+
+    <div class="card">
+      <h3>③ 填寫組長／隊長（一位一位填）</h3>
+      <div class="csub">有就填、沒有就留空，<b>絕不會錯位</b>。填好按「加入這位」，會立刻存進雲端、出現在下方名冊。</div>
+      <div style="height:8px;"></div>
+      <div class="frow"><label>性別</label>
+        <select id="f_gender"><option value="">請選擇</option><option value="F">女眾</option><option value="M">男眾</option></select>
+      </div>
+      <div class="frow"><label>姓名 <span style="color:#b85c4e">*</span></label><input id="f_name" placeholder="例：邱月媚"></div>
+      <div class="frow"><label>法號</label><input id="f_dharma" placeholder="沒有可留空"></div>
+      <div class="frow"><label>受證號</label><input id="f_cert" placeholder="例：23367（沒有可留空）"></div>
+      <div class="frow"><label>出生年月日</label><input id="f_birth" placeholder="例：52.06.15 或 1963-06-15"></div>
+      <div class="frow"><label>電話</label><input id="f_phone" placeholder="沒有可留空" inputmode="numeric"></div>
+      <div class="frow"><label>身分（可複選）</label>
+        <div class="idsbox">
+          <label class="idck"><input type="checkbox" value="委員">委員</label>
+          <label class="idck"><input type="checkbox" value="慈誠">慈誠</label>
+          <label class="idck"><input type="checkbox" value="培訓志工">培訓志工</label>
+          <label class="idck"><input type="checkbox" value="見習志工">見習志工</label>
+          <label class="idck"><input type="checkbox" value="社區志工">社區志工</label>
+        </div>
+      </div>
+      <div style="height:10px;"></div>
+      <button class="btn full" id="addPersonBtn">加入這位 → 存進雲端</button>
+      <div class="status" id="saveStatus"></div>
+    </div>
+
+    <div class="card">
+      <h3>本組組長／隊長 <span class="count" id="rosterCount"></span></h3>
+      <div class="csub">已存進雲端的幹部；電話遮罩，點「顯示」看完整。可刪除、可重建。</div>
+      <div style="overflow-x:auto;"><table class="roster"><thead><tr><th>姓名</th><th>性別</th><th>法號</th><th>受證號</th><th>出生年月日</th><th>身分</th><th>電話</th><th>負責</th><th></th></tr></thead><tbody id="rbody"></tbody></table></div>
+    </div>
+  </div>
+</main></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDhek1ULrcSjxaKH0-3jrlMyMfG-dN-0AE",
+  authDomain: "nine-wood-bridge.firebaseapp.com",
+  databaseURL: "https://nine-wood-bridge-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "nine-wood-bridge",
+  storageBucket: "nine-wood-bridge.firebasestorage.app",
+  messagingSenderId: "544747299794",
+  appId: "1:544747299794:web:231a432586b021e2251e0b"
+};
+var db=null;
+try{ if(window.firebase&&firebase.initializeApp){ firebase.initializeApp(firebaseConfig); db=firebase.database(); } }
+catch(e){ console.warn('Firebase init 失敗：',e); }
+const ROOT='xintai';                 // 平台根（與九木成橋分開）
+const REGION='XT';                   // 新泰合心區
+const REGION_NAME='新泰';
+const REGION_TZ='Asia/Taipei';       // UTC+8
+const HEQI_LIST=['和氣一','和氣二','和氣三','和氣四','和氣五'];
+let curHeqi='和氣三';                  // 目前只有和氣三有資料
+const PASS='Tzujun0618';
+
+// 12 組隊
+// 每個和氣底下的 12 協力組隊（結構通用）
+function groupsOf(){return [
+ {id:'F-h1-1',g:'F',label:'互一·協一組'},{id:'F-h1-2',g:'F',label:'互一·協二組'},{id:'F-h1-3',g:'F',label:'互一·協三組'},
+ {id:'F-h2-1',g:'F',label:'互二·協一組'},{id:'F-h2-2',g:'F',label:'互二·協二組'},{id:'F-h2-3',g:'F',label:'互二·協三組'},
+ {id:'M-h1-1',g:'M',label:'互一·協一隊'},{id:'M-h1-2',g:'M',label:'互一·協二隊'},{id:'M-h1-3',g:'M',label:'互一·協三隊'},
+ {id:'M-h2-1',g:'M',label:'互二·協一隊'},{id:'M-h2-2',g:'M',label:'互二·協二隊'},{id:'M-h2-3',g:'M',label:'互二·協三隊'},
+];}
+const GROUPS=groupsOf();
+let curGroup=GROUPS[0].id, parsed=[];
+function basePath(){return ROOT+'/regions/'+REGION+'/heqi/'+curHeqi;}
+function membersPath(){return basePath()+'/members/'+curGroup;}
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600);}
+
+// 通行碼
+function tryEnter(){
+  const v=($('pass').value||'').trim();
+  if(v.toLowerCase()===PASS.toLowerCase()){
+    $('gate').style.display='none';$('appbox').style.display='block';
+    try{initHeqi();initTabs();watchRoster();}catch(e){alert('進入後初始化出錯：'+e.message);}
+  }else{
+    const s=$('gateStatus');s.className='status err';
+    s.textContent='通行碼不符。你輸入了 '+v.length+' 個字元；應為 '+PASS.length+' 個。請確認沒有多空格、沒有被自動改字。';
+  }
+}
+$('enterBtn').onclick=tryEnter;
+$('enterBtn').addEventListener('touchend',function(ev){ev.preventDefault();tryEnter();});
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')$('enterBtn').click();});
+
+function initHeqi(){
+  const box=$('heqiSel');if(!box)return;box.innerHTML='';
+  HEQI_LIST.forEach(h=>{const s=document.createElement('span');s.className='heqi'+(h===curHeqi?' on':'');s.textContent=h;
+    s.onclick=()=>{curHeqi=h;initHeqi();initTabs();watchRoster();};box.appendChild(s);});
+  const info=$('regionInfo');if(info)info.textContent='合心區：'+REGION_NAME+'（'+REGION+' · 台灣時間 UTC+8）　目前和氣：'+curHeqi+(curHeqi==='和氣三'?'':'（尚無資料）');
+}
+function initTabs(){
+  const t=$('gsel');t.innerHTML='';
+  GROUPS.forEach(g=>{const s=document.createElement('span');s.className=(g.g==='F'?'fem':'male')+(g.id===curGroup?' on':'');s.textContent=g.label;s.onclick=()=>{curGroup=g.id;initTabs();watchRoster();};t.appendChild(s);});
+  const cur=GROUPS.find(x=>x.id===curGroup);
+  $('curInfo').textContent='目前建檔：'+REGION_NAME+' · '+curHeqi+' · '+cur.label+'（'+(cur.g==='F'?'女眾':'男眾')+'）';
+}
+
+// 解析貼上
+$('addPersonBtn').onclick=()=>{
+  if(!db){setSave('err','尚未連上雲端（請從 Netlify 網址用 Safari 開）');return;}
+  const cur=GROUPS.find(x=>x.id===curGroup);
+  const name=$('f_name').value.trim();
+  if(!name){setSave('err','請至少填「姓名」');return;}
+  const gender=$('f_gender').value;
+  const ids=[].slice.call(document.querySelectorAll('.idsbox input:checked')).map(c=>c.value);
+  const person={
+    gender:gender,
+    name:name,
+    dharma:$('f_dharma').value.trim(),
+    certNo:$('f_cert').value.trim(),
+    birth:$('f_birth').value.trim(),
+    phone:$('f_phone').value.trim(),
+    ids:ids,
+    isLeader:true,
+    region:REGION,heqi:curHeqi,group:curGroup,groupLabel:cur.label,role:'leader',createdAt:Date.now(),tz:REGION_TZ
+  };
+  const ref=db.ref(membersPath()).push();
+  db.ref(membersPath()+'/'+ref.key).set(person)
+    .then(()=>{
+      setSave('ok','✓ 已加入「'+name+'」到 '+cur.label+'，可繼續填下一位');
+      // 清空表單，方便填下一位
+      $('f_gender').value='';$('f_name').value='';$('f_dharma').value='';
+      $('f_cert').value='';$('f_birth').value='';$('f_phone').value='';
+      document.querySelectorAll('.idsbox input:checked').forEach(c=>c.checked=false);
+      $('f_name').focus();
+    })
+    .catch(e=>setSave('err','寫入失敗：'+e.message));
+};
+function setSave(t,m){const s=$('saveStatus');s.className='status '+t;s.textContent=m;}
+
+// 即時讀取本組名冊
+let rosterRef=null;
+function watchRoster(){
+  if(!db){return;}
+  if(window._nr)window._nr.off(); if(window._or)window._or.off();
+  const newRef=db.ref(membersPath());
+  const oldRef=db.ref(ROOT+'/members/'+curGroup);
+  window._nr=newRef; window._or=oldRef;
+  function paint(){
+    Promise.all([newRef.once('value'),oldRef.once('value')]).then(function(r){
+      const nd=r[0].val()||{}, od=r[1].val()||{};
+      const rows=[];
+      Object.keys(nd).forEach(k=>rows.push({k:k,p:nd[k],src:'new'}));
+      Object.keys(od).forEach(k=>rows.push({k:k,p:od[k],src:'old'}));
+      $('rosterCount').textContent='（'+rows.length+' 位）';
+      const b=$('rbody');b.innerHTML='';
+      rows.forEach(function(row){const p=row.p,k=row.k;
+        const gx=p.gender==='F'?'<span class="gx f">女</span>':(p.gender==='M'?'<span class="gx m">男</span>':'');
+        const ids=(p.ids||[]).map(x=>'<span class="tg">'+x+'</span>').join('');
+        const ph=(p.phone||'');const masked=ph?ph.slice(0,4)+'-***-***':'—';
+        const leader=(p.role==='leader'||p.isLeader)?'<span class="tg" style="background:#e7f3ec;color:#2e8b63">組長／隊長</span>':'';
+        b.innerHTML+='<tr><td><b>'+(p.name||'')+'</b></td><td>'+gx+'</td><td>'+(p.dharma||'')+'</td><td>'+(p.certNo||'')+'</td><td>'+(p.birth||'')+'</td><td>'+ids+'</td><td><span class="phone" data-full="'+ph+'">'+masked+'</span>'+(ph?' <button class="showph">顯示</button>':'')+'</td><td>'+leader+'</td><td><button class="delx" data-k="'+k+'" data-src="'+row.src+'">✕</button></td></tr>';
+      });
+      document.querySelectorAll('.showph').forEach(btn=>btn.onclick=function(){const sp=this.previousElementSibling;sp.textContent=sp.dataset.full;this.style.display='none';});
+      document.querySelectorAll('.delx').forEach(x=>x.onclick=()=>{
+        if(confirm('刪除這位法親？')){const path=x.dataset.src==='old'?(ROOT+'/members/'+curGroup+'/'+x.dataset.k):(membersPath()+'/'+x.dataset.k);db.ref(path).remove().then(()=>toast('已刪除'));}
+      });
+    });
+  }
+  newRef.on('value',paint); oldRef.on('value',paint);
+}
+
+// 一鍵搬移舊資料：ROOT/members/{group} → ROOT/regions/XT/heqi/和氣三/members/{group}
+const migBtn=document.getElementById('migrateBtn');
+if(migBtn){migBtn.onclick=async ()=>{
+  if(!db){setMig('err','尚未連上雲端（請用 Safari 開）');return;}
+  setMig('ok','讀取舊資料中…');
+  try{
+    const snap=await db.ref(ROOT+'/members').once('value');
+    const old=snap.val();
+    if(!old){setMig('err','舊路徑 xintai/members 沒有資料');return;}
+    // 統計筆數
+    let total=0; Object.keys(old).forEach(gid=>{total+=Object.keys(old[gid]||{}).length;});
+    setMig('ok','讀到 '+total+' 筆，寫入新結構中…');
+    const destBase=ROOT+'/regions/'+REGION+'/heqi/和氣三/members';
+    // 逐組隊寫入（set 整組，避免巢狀 update 的 key 問題）
+    let done=0;
+    for(const gid of Object.keys(old)){
+      const people=old[gid]||{};
+      const out={};
+      Object.keys(people).forEach(k=>{out[k]={...people[k],region:REGION,heqi:'和氣三',group:gid,migratedAt:Date.now(),tz:REGION_TZ};});
+      await db.ref(destBase+'/'+gid).update(out);
+      done+=Object.keys(out).length;
+    }
+    setMig('ok','✓ 已搬移 '+done+' 筆到 新泰·和氣三。請逐一點各組隊確認，無誤後再清除舊資料。');
+    if(!document.getElementById('clearOldBtn')){
+      const b=document.createElement('button');b.id='clearOldBtn';b.className='btn danger';b.style.marginTop='8px';b.textContent='確認無誤 · 清除舊路徑資料';
+      b.onclick=async ()=>{if(confirm('確定刪除舊路徑 xintai/members？（新結構已保留一份）')){try{await db.ref(ROOT+'/members').remove();setMig('ok','✓ 舊資料已清除，現在統一在新結構');b.remove();watchRoster();}catch(e){setMig('err','清除失敗：'+e.message);}}};
+      document.getElementById('migrateStatus').after(b);
+    }
+    watchRoster();
+  }catch(e){
+    setMig('err','搬移失敗：'+(e&&e.message?e.message:e)+'（多半是資料庫規則限制，請見下方提示）');
+    var tip=document.getElementById('migTip');
+    if(!tip){tip=document.createElement('div');tip.id='migTip';tip.className='hint';tip.style.marginTop='8px';
+      tip.innerHTML='若是 permission_denied：請到 Firebase Console → Realtime Database → 規則(Rules)，確認為測試模式（讀寫 true）。或把規則暫時設為 {".read":true,".write":true} 後再搬一次。';
+      document.getElementById('migrateStatus').after(tip);}
+  }
+};}
+function setMig(t,m){const s=document.getElementById('migrateStatus');s.className='status '+t;s.textContent=m;}
+
+</script></body></html>
